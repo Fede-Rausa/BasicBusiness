@@ -8,7 +8,7 @@ import os
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib.dates as mdates
-from help import testoHelp
+from bb_utils.help import testoHelp
 from datetime import datetime
 import json
 import win32print
@@ -17,7 +17,9 @@ import win32con
 from PIL import Image, ImageWin
 from tkinter import font
 from tkinter import messagebox 
-from customtk_spinbox import FloatSpinbox
+from bb_utils.customtk_spinbox import FloatSpinbox
+import time
+
 
 # import seaborn as sns
 
@@ -594,7 +596,10 @@ class SalesManager:
         if (prezzoBase>0):
             self.aggiornaDati(riga)
             print(riga)
-            self.stampa_fattura()
+            for i in range(int(self.number_of_prints.get())):
+                self.stampa_fattura()
+                print(f'print {i} done')
+            
         else:
             print('ordine nullo')
         self.pulisci()
@@ -1763,7 +1768,9 @@ class SalesManager:
         ctk.CTkButton(header, text='Add Text Box', command = self.aggiungiPrinterBox).pack(side=tk.LEFT, padx=10)
         ctk.CTkButton(header, text='Save Printer Format', command = self.salvaPrinterFormat).pack(side=tk.LEFT, padx=10)
 
-
+        self.number_of_prints = FloatSpinbox(header, text='number of prints', 
+                                             min = 0, max = 10, default_val=1)
+        self.number_of_prints.pack(side = tk.LEFT)
 
     def destroyPrintBox(self, id):
         self.printWBoxDict[id]['row'].destroy()
@@ -2231,15 +2238,7 @@ class SalesManager:
 
 
 
-
-
-
-
-
-
-
     def stampa_fattura(self):
-
 
         printer_name = self.printer_name.get()
 
@@ -2396,6 +2395,9 @@ class SalesManager:
                 # === FINE DOCUMENTO ===
                 dc.EndPage()
                 dc.EndDoc()
+
+            #safety rest
+            time.sleep(0.1) 
 
             # except Exception as e:
             #     messagebox.showerror('ERRORACCIO' , f"Stampante non disponibile o errore di stampa: {e}. "+

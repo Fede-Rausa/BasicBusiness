@@ -1,10 +1,10 @@
 #import tkinter as tk
 import customtkinter as ctk
-from salesManager import SalesManager
-from salesViewer import SalesViewer
-from finance import FinanceManager
-from cost_analysis import CostManager
-from quantity_viewer import QuantityViewer
+from bb_utils.salesManager import SalesManager
+from bb_utils.salesViewer import SalesViewer
+from bb_utils.finance import FinanceManager
+from bb_utils.cost_analysis import CostManager
+from bb_utils.quantity_viewer import QuantityViewer
 
 class SalesTask:
     def __init__(self, root):
