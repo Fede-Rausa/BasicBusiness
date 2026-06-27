@@ -33,6 +33,18 @@ I suggest You to do the following steps:
    uv add -r requirements.txt
    ```
 
+## how to run the app
+
+6. activate the environment. On windows:
+   ```cmd
+   .venv\Scripts\activate.bat
+   ```
+7. execute main.py
+   ```cmd
+   main.py
+   ```
+
+
 ## how to set up the python environment (old)
 
 In the past I used to do the following steps (but there are many other ways) from your cmd prompt terminal:
