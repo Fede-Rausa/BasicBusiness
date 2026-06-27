@@ -8,9 +8,34 @@ This is the python source code of basic business software.
 You can do whathever You want with that, modify and changing everything.
 To run the app from Python, run the script main.py, while keeping all the others files .py in the same folder
 
-## how to set up the python environment
+## how to setup the python environment (modern way)
 
-I suggest You to do the following steps (but there are many other ways) from your cmd prompt terminal:
+I suggest You to do the following steps:
+
+1. install uv, if You not have it:
+   ```cmd
+   pip install uv
+   ```
+2. install python 3.8.5:
+   ```cmd
+   uv python install 3.8.5
+   ```
+3. create virtual environment:
+   ```cmd
+   uv venv --python 3.8.5
+   ```
+4. initialize virtual environment (create .toml file)
+   ```cmd
+   uv init --python 3.8.5
+   ```
+5. install teh required packages:
+   ```cmd
+   uv add -r requirements.txt
+   ```
+
+## how to set up the python environment (old)
+
+In the past I used to do the following steps (but there are many other ways) from your cmd prompt terminal:
 1 - using pyenv set the python version to 3.8.5:  pyenv local 3.8.5
 2 - check if the version is the correct one:      python --version
 3 - create the virtual environment:               python -m venv myprojectname
