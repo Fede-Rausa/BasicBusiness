@@ -28,7 +28,7 @@ I suggest You to do the following steps:
    ```cmd
    uv init --python 3.8.5
    ```
-5. install teh required packages:
+5. install the required packages:
    ```cmd
    uv add -r requirements.txt
    ```
