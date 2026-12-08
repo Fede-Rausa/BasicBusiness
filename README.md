@@ -78,7 +78,3 @@ Then, if everything goes well, after some minutes (can be many) You should find 
 in the dist folder (a folder that will be generated automatically) 
 :)
 
-## small tip
-
-Just for your knowledge, if you want to see all the packages and their versions 
-you have used in your project, just type inside you terminal: pip freeze
